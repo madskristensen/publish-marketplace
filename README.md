@@ -2,7 +2,7 @@
 
 A GitHub Action to publish **Visual Studio** (the IDE) extensions (.vsix) to the [Visual Studio Marketplace](https://marketplace.visualstudio.com).
 
-Requires a **Windows** runner. The action downloads the latest `Microsoft.VSSDK.BuildTools` package from NuGet on every run to get a current `VsixPublisher.exe` — no Visual Studio installation required on the runner. Drop-in replacement for [VsixPublisherAction](https://github.com/cezarypiatek/VsixPublisherAction) using the same input names and secret.
+Requires a **Windows** runner. The action downloads `Microsoft.VSSDK.BuildTools` 18.12.1606 from NuGet to obtain `VsixPublisher.exe` — no Visual Studio installation required on the runner. The version is pinned while the upload regression in 18.13.1091 is investigated ([issue #4](https://github.com/madskristensen/publish-marketplace/issues/4)). Drop-in replacement for [VsixPublisherAction](https://github.com/cezarypiatek/VsixPublisherAction) using the same input names and secret.
 
 On a successful publish the action writes a summary card to the workflow run with the extension name, version, and a link to the Marketplace listing.
 
@@ -84,7 +84,7 @@ Keep your existing PAT secret until the first OIDC publish succeeds, but do not 
 
 See Microsoft's [Trusted Publishing announcement](https://developer.microsoft.com/blog/trusted-publishing-visual-studio-marketplace/) and [GitHub Actions publishing guide](https://learn.microsoft.com/visualstudio/extensibility/walkthrough-publishing-a-visual-studio-extension-via-command-line#publish-from-github-actions-with-trusted-publishing) for details. This action supports Visual Studio IDE extensions on GitHub Actions, not VS Code extensions or Azure Pipelines.
 
-Use `@v2` for automatic updates within v2, or `@v2.2.2` to pin this release. The action always downloads the latest BuildTools package, even when the action itself is pinned.
+Use `@v2` for automatic updates within v2, or `@v2.2.3` to pin this release. Each action release selects its BuildTools version.
 
 ## Example workflow
 

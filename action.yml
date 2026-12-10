@@ -66,11 +66,10 @@ runs:
         $vsixFull = (Resolve-Path -LiteralPath $env:VSIX_FILE).Path
         $manifestFull = (Resolve-Path -LiteralPath $env:MANIFEST_FILE).Path
 
-        # Always grab the latest Microsoft.VSSDK.BuildTools from NuGet. This
-        # keeps VsixPublisher.exe current with whatever Marketplace expects.
-        # Pinning the action does not pin the downloaded tool version.
-        Write-Host "::group::Download VsixPublisher.exe (latest Microsoft.VSSDK.BuildTools)"
-        $nugetUrl = "https://www.nuget.org/api/v2/package/Microsoft.VSSDK.BuildTools"
+        # 18.13.1091 fails Marketplace uploads with VS30063; see issue #4.
+        $buildToolsVersion = '18.12.1606'
+        Write-Host "::group::Download VsixPublisher.exe (Microsoft.VSSDK.BuildTools $buildToolsVersion)"
+        $nugetUrl = "https://www.nuget.org/api/v2/package/Microsoft.VSSDK.BuildTools/$buildToolsVersion"
         $zip = Join-Path $env:RUNNER_TEMP "vssdk.zip"
         $toolDir = Join-Path $env:RUNNER_TEMP "vssdk"
         try {

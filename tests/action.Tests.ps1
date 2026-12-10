@@ -117,7 +117,10 @@ try {
 	if ($Scenario -eq 'missing-vsix') { Remove-Item -LiteralPath $env:VSIX_FILE }
 	if ($Scenario -eq 'missing-manifest') { Remove-Item -LiteralPath $env:MANIFEST_FILE }
 
-	function Invoke-WebRequest { }
+	function Invoke-WebRequest {
+		param($Uri, $OutFile, [switch]$UseBasicParsing)
+		Assert ($Uri -ceq 'https://www.nuget.org/api/v2/package/Microsoft.VSSDK.BuildTools/18.12.1606') 'Unexpected BuildTools download version'
+	}
 	function Expand-Archive { }
 	function Get-ChildItem { [pscustomobject]@{ FullName = $publisherPath } }
 	function Invoke-RestMethod {
